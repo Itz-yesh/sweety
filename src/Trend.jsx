@@ -123,7 +123,7 @@ function Graph({ points, size }) {
   );
 }
 export default function Trend({ date }) {
-  const [size, change] = useState(7),
+  const [size, setSize] = useState(7),
     [rows, setRows] = useState(null);
   useEffect(() => {
     api("trend?date=" + date)
@@ -144,7 +144,7 @@ export default function Trend({ date }) {
         <select
           aria-label="Trend period"
           value={size}
-          onChange={(e) => change(Number(e.target.value))}
+          onChange={(e) => setSize(Number(e.target.value))}
         >
           <option value="7">Last 7 days</option>
           <option value="30">Last 30 days</option>
