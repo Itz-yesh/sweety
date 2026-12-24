@@ -106,3 +106,17 @@ readings.get("/reports", async (req, res) => {
       : null,
   });
 });
+
+readings.get("/trend", async (req, res) => {
+  const { date = today() } = req.query;
+  if (!validDay(date) || date > today())
+    return res.status(400).json({ error: "Invalid end date." });
+  const { rows } = await pool.query(
+    `
+ SELECT day::text AS date, round(avg(value),1)::float AS average FROM readings
+ WHERE user_id=$1 AND day BETWEEN $2::date - 29 AND $2::date
+ GROUP BY day ORDER BY day`,
+    [req.user.id, date],
+  );
+  res.json(rows);
+});

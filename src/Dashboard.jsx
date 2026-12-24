@@ -1,3 +1,4 @@
+import Trend from "./Trend";
 import React, { useState, useEffect } from "react";
 import {
   Activity,
@@ -215,6 +216,7 @@ export default function Dashboard({ tab, user }) {
         <>
           {!history && <Stats data={data} />}
           <div className={overview ? "panels" : ""}>
+            {overview && <Trend date={date} />}
             <section className="list">
               <div className="row">
                 <h2>

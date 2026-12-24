@@ -141,3 +141,19 @@ test("calculates daily, month-to-date and previous leap month, paginates newest 
     100,
   );
 });
+
+test("trend groups by date and respects the selected 30-day window", async () => {
+  const { client } = await signup();
+  for (const [date, slot, value] of [
+    ["2024-02-14", 0, 99],
+    ["2024-02-15", 0, 110],
+    [entry.date, 0, 100],
+    [entry.date, 1, 111],
+    ["2024-03-16", 0, 200],
+  ])
+    await client.post(path).send({ date, slot, value }).expect(201);
+  await client.get("/api/trend?date=" + entry.date).expect(200, [
+    { date: "2024-02-15", average: 110 },
+    { date: entry.date, average: 105.5 },
+  ]);
+});

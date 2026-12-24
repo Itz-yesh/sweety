@@ -741,3 +741,50 @@ aside p {
     padding: 2px;
   }
 }
+.panels {
+  grid-template-columns: 1.13fr 1fr;
+}
+.trend select {
+  width: auto;
+  font-size: 13px;
+  font-weight: 550;
+  height: 35px;
+  padding: 0 8px;
+  margin: 0;
+  border-color: var(--border);
+}
+.trend p {
+  font-size: 14px;
+}
+.chart {
+  display: block;
+  width: 100%;
+  margin: 10px 0 0;
+}
+.chart text {
+  fill: var(--muted);
+  font-size: 13px;
+}
+.chart g[tabindex] {
+  cursor: pointer;
+}
+@media (max-width: 960px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+  .trend {
+    order: 2;
+  }
+}
+@media (max-width: 690px) {
+  .chart text {
+    font-size: 16px;
+  }
+  .hero {
+    background-size: 480px 100%;
+    background-position: left 32vw bottom;
+  }
+  .trend select {
+    font-size: 12px;
+  }
+}
